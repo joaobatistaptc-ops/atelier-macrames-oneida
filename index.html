@@ -303,8 +303,12 @@
               </div>
             </div>
             
-            <div class="modal-actions">
-              <a href="#personalizado" id="modal-cta-btn" class="btn btn-primary btn-block">Solicitar Peça Semelhante</a>
+            <div class="modal-actions" style="display: flex; flex-direction: column; gap: 10px;">
+              <a href="#" id="modal-whatsapp-checkout-btn" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block" style="display: flex; align-items: center; justify-content: center; gap: 8px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                Comprar via WhatsApp
+              </a>
+              <a href="#personalizado" id="modal-cta-btn" class="btn btn-secondary btn-block" style="text-align: center;">Solicitar Peça Personalizada</a>
             </div>
           </div>
         </div>
@@ -528,15 +532,15 @@
         <h4>Conecte-se & Redes</h4>
         <p>Siga nosso dia a dia no atelier e veja o processo de criação passo a passo.</p>
         <div class="social-links-row">
-          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram Atelier Oneida">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram Atelier Oneida" id="footer-instagram">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
             <span>Instagram</span>
           </a>
-          <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Pinterest Atelier Oneida">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Pinterest Atelier Oneida" id="footer-pinterest">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
             <span>Pinterest</span>
           </a>
-          <a href="https://wa.me/5511988887777" target="_blank" rel="noopener noreferrer" class="social-icon highlight" aria-label="WhatsApp Fale Direto com Oneida">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="social-icon highlight" aria-label="WhatsApp Fale Direto com Oneida" id="footer-whatsapp">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
             <span>WhatsApp</span>
           </a>
@@ -548,10 +552,209 @@
     <div class="footer-copyright-bar">
       <div class="container copyright-flex">
         <p>&copy; 2026 Atelier Macramés Oneida. Todos os direitos reservados. Feito com amor em São Paulo.</p>
-        <p class="dev-tag">Feito à Mão &middot; Orgânico &middot; Luxo Consciente</p>
+        <p class="dev-tag">
+          Feito à Mão &middot; Orgânico &middot; Luxo Consciente
+          <a href="#" id="admin-trigger" aria-label="Acesso restrito do administrador" style="color: inherit; opacity: 0.4; margin-left: 10px; text-decoration: none; font-size: 0.8rem; display: inline-flex; align-items: center; gap: 3px; transition: opacity 0.2s;">
+            <span>🔒</span> Área Restrita
+          </a>
+        </p>
       </div>
     </div>
   </footer>
+
+  <!-- Visual Editor Admin Dialog -->
+  <dialog id="admin-modal" class="admin-dialog" closedby="any" aria-labelledby="admin-dialog-title">
+    <div class="modal-wrapper">
+      <button class="modal-close-btn" id="admin-close-btn" aria-label="Fechar painel">&times;</button>
+      
+      <!-- Login Gate -->
+      <div id="admin-login-pane" class="admin-login-pane">
+        <span class="lock-icon">🔒</span>
+        <h3 id="admin-dialog-title">Área Restrita</h3>
+        <p>Apenas a proprietária Oneida tem acesso para editar as informações do Atelier.</p>
+        <form id="admin-login-form" class="admin-login-form">
+          <div class="form-group">
+            <input type="password" id="admin-password" placeholder="Digite sua senha de acesso..." required class="form-input" style="text-align: center;">
+            <span class="error-msg" id="admin-login-error" style="text-align: center; margin-top: 8px;">Senha incorreta. Tente novamente.</span>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Entrar no Painel</button>
+        </form>
+      </div>
+
+      <!-- Admin Editor Dashboard (Hidden by default) -->
+      <div id="admin-dashboard-pane" class="admin-dashboard-pane">
+        <div class="admin-header">
+          <h2>Painel do Atelier</h2>
+          <p>Edite o conteúdo do seu site de forma visual e exporte para atualizar na internet.</p>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="admin-tabs" role="tablist" aria-label="Abas do painel">
+          <button class="admin-tab-btn active" role="tab" aria-selected="true" data-tab="admin-tab-settings">Configurações Gerais</button>
+          <button class="admin-tab-btn" role="tab" aria-selected="false" data-tab="admin-tab-products">Catálogo de Produtos</button>
+          <button class="admin-tab-btn" role="tab" aria-selected="false" data-tab="admin-tab-sync">Exportar & Sincronizar (Caminho B)</button>
+        </nav>
+
+        <!-- Tab 1: General Settings -->
+        <div id="admin-tab-settings" class="admin-tab-content active" role="tabpanel">
+          <form id="admin-settings-form" class="admin-settings-form">
+            <div class="form-group">
+              <label for="edit-slogan">Slogan do Header</label>
+              <input type="text" id="edit-slogan" required class="form-input">
+            </div>
+            
+            <div class="form-row">
+              <div class="form-group half">
+                <label for="edit-instagram">Instagram Link</label>
+                <input type="url" id="edit-instagram" required class="form-input">
+              </div>
+              <div class="form-group half">
+                <label for="edit-pinterest">Pinterest Link</label>
+                <input type="url" id="edit-pinterest" required class="form-input">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group half">
+                <label for="edit-whatsapp">WhatsApp Link</label>
+                <input type="url" id="edit-whatsapp" required class="form-input">
+              </div>
+              <div class="form-group half">
+                <label for="edit-phone">Telefone Exibido</label>
+                <input type="text" id="edit-phone" required class="form-input">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="edit-address">Endereço do Atelier</label>
+              <input type="text" id="edit-address" required class="form-input">
+            </div>
+
+            <div class="form-group">
+              <label for="edit-hours">Horário de Funcionamento</label>
+              <input type="text" id="edit-hours" required class="form-input">
+            </div>
+
+            <div class="admin-form-actions">
+              <button type="submit" class="btn btn-primary">Salvar Configurações</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Tab 2: Product Catalog -->
+        <div id="admin-tab-products" class="admin-tab-content" role="tabpanel">
+          <div id="product-manager-main">
+            <div class="admin-products-header">
+              <h4>Seus Macramés</h4>
+              <button type="button" class="btn btn-bronze" id="add-product-trigger" style="font-size: 0.75rem; padding: 0.5rem 1rem;">+ Adicionar Produto</button>
+            </div>
+
+            <div class="product-manager-list" id="product-manager-list">
+              <!-- Dynamically populated list of existing products -->
+            </div>
+          </div>
+
+          <!-- Add/Edit Product Subpane (Hidden inside Tab 2 until clicked) -->
+          <div id="product-editor-subpane" class="product-editor-subpane">
+            <h4 id="editor-subpane-title">Editar Produto</h4>
+            <form id="product-editor-form" class="quote-form">
+              <!-- Hidden product index to track additions vs edits -->
+              <input type="hidden" id="edit-product-id-field">
+              
+              <div class="form-row">
+                <div class="form-group half">
+                  <label for="prod-edit-name">Nome do Produto</label>
+                  <input type="text" id="prod-edit-name" required placeholder="Ex: Painel Aurora" class="form-input">
+                </div>
+                <div class="form-group half">
+                  <label for="prod-edit-category">Categoria</label>
+                  <select id="prod-edit-category" required class="form-select">
+                    <option value="paineis">Painéis</option>
+                    <option value="suportes">Suportes</option>
+                    <option value="luminarias">Luminárias</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group half">
+                  <label for="prod-edit-price">Preço (R$)</label>
+                  <input type="number" id="prod-edit-price" required placeholder="Ex: 980" class="form-input">
+                </div>
+                <div class="form-group half">
+                  <label for="prod-edit-badge">Selo do Produto (Opcional)</label>
+                  <input type="text" id="prod-edit-badge" placeholder="Ex: Destaque, Exclusivo" class="form-input">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="prod-edit-desc">Descrição do Produto</label>
+                <textarea id="prod-edit-desc" rows="3" required placeholder="Descreva os nós, as cores e as características luxuosas..." class="form-textarea"></textarea>
+              </div>
+
+              <!-- Product Image File Selector -->
+              <div class="form-group">
+                <label>Foto do Produto (Envie do seu Computador)</label>
+                <div class="file-drop-zone" id="prod-edit-drop-zone">
+                  <input type="file" id="prod-edit-img-file" accept="image/*" class="file-input">
+                  <div class="drop-zone-prompt" id="prod-edit-prompt">
+                    <span class="upload-icon">📷</span>
+                    <p>Clique para escolher a foto</p>
+                    <span class="file-limits">A foto será convertida e salva no site.</span>
+                  </div>
+                  <!-- Preview -->
+                  <div class="drop-zone-preview" id="prod-edit-preview" style="display: none;">
+                    <img src="" alt="Nova foto" class="preview-thumbnail" id="prod-edit-preview-img">
+                    <div class="preview-actions">
+                      <span class="file-name-label" id="prod-edit-file-name">filename.jpg</span>
+                      <button type="button" class="remove-preview-btn" id="prod-edit-remove-preview-btn">Limpar Foto</button>
+                    </div>
+                  </div>
+                </div>
+                <!-- Hidden inputs -->
+                <input type="hidden" id="prod-edit-img-path">
+              </div>
+
+              <div class="admin-form-actions">
+                <button type="button" class="btn btn-secondary" id="cancel-product-edit">Voltar</button>
+                <button type="submit" class="btn btn-primary" id="save-product-btn">Salvar Produto</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Tab 3: Sync & Export -->
+        <div id="admin-tab-sync" class="admin-tab-content" role="tabpanel">
+          <div class="sync-info-card">
+            <h4>Sincronização Automática (Caminho B)</h4>
+            <p>Seus ajustes e novos produtos já estão salvos e visíveis **neste navegador**. Para atualizar o site na internet para todos os seus clientes mundiais, siga estes 3 passos simples:</p>
+            <ol class="sync-steps">
+              <li>
+                <strong>Passo 1:</strong> Clique no botão de exportação abaixo para baixar o seu novo arquivo de dados <strong>data.json</strong> modificado.
+              </li>
+              <li>
+                <strong>Passo 2:</strong> Acesse o seu repositório de códigos no <strong>GitHub</strong>.
+              </li>
+              <li>
+                <strong>Passo 3:</strong> Arraste e solte o arquivo <strong>data.json</strong> recém-baixado para substituir o antigo.
+              </li>
+            </ol>
+            <p style="font-size: 0.8rem; color: var(--accent-bronze); font-weight: 500; margin-top: 0.5rem; text-align: center;">💡 O Netlify detectará o novo arquivo no GitHub e atualizará seu site de forma 100% gratuita em segundos!</p>
+          </div>
+
+          <div class="sync-btn-container">
+            <button type="button" class="btn btn-primary" id="export-json-btn" style="display: flex; align-items: center; gap: 8px;">
+              <span>📥 Exportar Configurações (data.json)</span>
+            </button>
+          </div>
+          
+          <div class="admin-form-actions">
+            <button type="button" class="btn btn-secondary" id="admin-logout-btn">Sair do Painel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
 
   <!-- Leaflet Map JS Libraries -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
