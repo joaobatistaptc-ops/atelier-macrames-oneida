@@ -93,6 +93,7 @@ document.addEventListener('DOMContentLoaded', () => {
       try {
         siteData = JSON.parse(stored);
         renderPageContent(siteData);
+        updateBadgeOnly();
         return;
       } catch (err) {
         console.error("Erro ao ler localStorage. Recarregando padrão...", err);
@@ -115,6 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Cache local
     localStorage.setItem('macrames_site_data', JSON.stringify(siteData));
     renderPageContent(siteData);
+    updateBadgeOnly();
   };
 
   // Render text content and products dynamically across the page
@@ -673,6 +675,37 @@ document.addEventListener('DOMContentLoaded', () => {
         btnText.textContent = 'Enviando Projeto...';
         btnSpinner.style.display = 'inline-block';
 
+        // Parse detailed custom quote variables
+        const typeStr = typeSelect.options[typeSelect.selectedIndex].text;
+        const widthVal = widthSlider ? widthSlider.value : '100';
+        const heightVal = heightSlider ? heightSlider.value : '120';
+        const notesStr = document.getElementById('piece-details') ? document.getElementById('piece-details').value.trim() : '';
+        const nameVal = quoteName.value.trim();
+        const emailVal = quoteEmail.value.trim();
+        const phoneVal = document.getElementById('quote-phone') ? document.getElementById('quote-phone').value.trim() : '';
+        const priceEst = document.getElementById('estimated-price') ? document.getElementById('estimated-price').textContent : 'Sob Consulta';
+
+        // Capture base64 inspection image if uploaded
+        const previewImg = document.getElementById('preview-thumbnail-img');
+        const photoBase64 = (previewImg && previewImg.src && previewImg.src.startsWith('data:image')) ? previewImg.src : '';
+
+        const newQuote = {
+          clientName: nameVal,
+          clientEmail: emailVal,
+          clientPhone: phoneVal,
+          pieceType: typeStr,
+          width: widthVal,
+          height: heightVal,
+          message: notesStr,
+          estimatedPrice: priceEst,
+          photo: photoBase64,
+          status: 'Pendente',
+          timestamp: new Date().toLocaleString('pt-BR')
+        };
+
+        // Save quote dynamically to cloud + local storage
+        saveQuoteToDatabase(newQuote);
+
         setTimeout(() => {
           customForm.reset();
           if (fileInput) fileInput.value = '';
@@ -864,6 +897,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const targetId = btn.getAttribute('data-tab');
       const targetPanel = document.getElementById(targetId);
       if (targetPanel) targetPanel.classList.add('active');
+      
+      if (targetId === 'admin-tab-quotes') {
+        loadAndRenderQuotes();
+      }
     });
   });
 
@@ -881,6 +918,9 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // Tab 2 Product list
     renderAdminProductManagerList();
+    
+    // Check pending quotes count for the navigation tab badge
+    updateBadgeOnly();
   };
 
   // Settings form saving
@@ -1244,7 +1284,452 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   // ==========================================================================
-  // 13. BOOTSTRAPPING ENGINE START
+  // 13. CLIENT-SIDE CLOUD SYNCED INBOX ENGINE (INTRANET ORÇAMENTOS)
+  // ==========================================================================
+  
+  // Format phone number to clean digits for WhatsApp links
+  const formatPhoneForWhatsApp = (phone) => {
+    let cleaned = phone.replace(/\D/g, '');
+    if (!cleaned) return '';
+    if (cleaned.length === 10 || cleaned.length === 11) {
+      cleaned = '55' + cleaned;
+    }
+    return cleaned;
+  };
+
+  // Helper to save a quote list locally and push it to kvdb.io
+  const saveQuotesListToCloud = async (quotes, successMsg) => {
+    // 1. Persist locally first
+    localStorage.setItem('oneida_quotes', JSON.stringify(quotes));
+    
+    // 2. Render immediately for responsive visual feedback
+    renderQuotesList(quotes, false);
+    
+    // 3. PUT sync to cloud API
+    try {
+      const url = 'https://kvdb.io/atelier_oneida_b257a123_2026/quotes';
+      const res = await fetch(url, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(quotes)
+      });
+      if (res.ok) {
+        console.log("Banco de dados na nuvem atualizado com sucesso.");
+        if (successMsg) alert(successMsg);
+      } else {
+        console.warn("Falha ao salvar na nuvem, status:", res.status);
+      }
+    } catch (error) {
+      console.error("Erro de rede ao salvar na nuvem:", error);
+      alert("Orçamento atualizado localmente, mas houve um erro de conexão ao sincronizar com a nuvem.");
+    }
+    
+    // 4. Update the live count badge
+    updateBadgeOnly();
+  };
+
+  // Append a single new quote from client form to DB
+  const saveQuoteToDatabase = async (newQuote) => {
+    let localQuotes = [];
+    try {
+      const stored = localStorage.getItem('oneida_quotes');
+      if (stored) {
+        localQuotes = JSON.parse(stored);
+      }
+    } catch (e) {
+      console.error("Erro ao ler localStorage:", e);
+    }
+    
+    localQuotes.unshift(newQuote); // Newest first
+    localStorage.setItem('oneida_quotes', JSON.stringify(localQuotes));
+    
+    // Async push to cloud
+    try {
+      const url = 'https://kvdb.io/atelier_oneida_b257a123_2026/quotes';
+      const res = await fetch(url);
+      let cloudQuotes = [];
+      if (res.ok) {
+        cloudQuotes = await res.json();
+      }
+      if (!Array.isArray(cloudQuotes)) {
+        cloudQuotes = [];
+      }
+      
+      cloudQuotes.unshift(newQuote);
+      
+      await fetch(url, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(cloudQuotes)
+      });
+      console.log("Orçamento sincronizado na nuvem com sucesso!");
+    } catch (error) {
+      console.error("Erro ao sincronizar orçamento na nuvem:", error);
+    }
+    
+    updateBadgeOnly();
+  };
+
+  // Background check of quotes to update tab badge count
+  const updateBadgeOnly = async () => {
+    const badge = document.getElementById('quotes-badge');
+    if (!badge) return;
+    
+    let quotes = [];
+    try {
+      const stored = localStorage.getItem('oneida_quotes');
+      if (stored) {
+        quotes = JSON.parse(stored);
+      }
+    } catch (e) {
+      console.error(e);
+    }
+    
+    const updateBadgeUI = (quoteList) => {
+      const pendingCount = quoteList.filter(q => q.status === 'Pendente').length;
+      if (pendingCount > 0) {
+        badge.textContent = pendingCount;
+        badge.style.display = 'inline-block';
+      } else {
+        badge.style.display = 'none';
+      }
+    };
+    
+    updateBadgeUI(quotes);
+    
+    // Background refresh
+    try {
+      const url = 'https://kvdb.io/atelier_oneida_b257a123_2026/quotes';
+      const res = await fetch(url);
+      if (res.ok) {
+        const cloudQuotes = await res.json();
+        if (Array.isArray(cloudQuotes)) {
+          localStorage.setItem('oneida_quotes', JSON.stringify(cloudQuotes));
+          updateBadgeUI(cloudQuotes);
+        }
+      }
+    } catch (e) {
+      console.error("Erro ao atualizar contador em segundo plano:", e);
+    }
+  };
+
+  // Fetch from database and display quotes list
+  const loadAndRenderQuotes = async () => {
+    const listContainer = document.getElementById('admin-quotes-list');
+    if (!listContainer) return;
+    
+    // Render initial spinner
+    listContainer.innerHTML = `
+      <div style="text-align: center; padding: 3rem 0; color: var(--text-muted);">
+        <span class="btn-spinner" style="display: inline-block; margin-bottom: 10px;"></span>
+        <p>Carregando orçamentos da nuvem...</p>
+      </div>
+    `;
+    
+    let localQuotes = [];
+    try {
+      const stored = localStorage.getItem('oneida_quotes');
+      if (stored) {
+        localQuotes = JSON.parse(stored);
+      }
+    } catch (e) {
+      console.error(e);
+    }
+    
+    // Fetch from cloud with offline fallback
+    try {
+      const url = 'https://kvdb.io/atelier_oneida_b257a123_2026/quotes';
+      const res = await fetch(url);
+      if (res.ok) {
+        const cloudQuotes = await res.json();
+        if (Array.isArray(cloudQuotes)) {
+          localStorage.setItem('oneida_quotes', JSON.stringify(cloudQuotes));
+          renderQuotesList(cloudQuotes, false);
+          return;
+        }
+      }
+      throw new Error("Resposta inválida da nuvem");
+    } catch (error) {
+      console.warn("Usando fallback offline devido a falha na nuvem:", error);
+      renderQuotesList(localQuotes, true);
+    }
+  };
+
+  // Render quotes list elements dynamically
+  const renderQuotesList = (quotes, isOffline) => {
+    const listContainer = document.getElementById('admin-quotes-list');
+    if (!listContainer) return;
+    
+    if (!quotes || quotes.length === 0) {
+      listContainer.innerHTML = `
+        <div style="text-align: center; padding: 4rem 1rem; color: var(--text-muted); background: var(--bg-beige-light); border-radius: var(--radius-sm); border: 1px dashed var(--bg-beige-medium);">
+          <span style="font-size: 2rem; display: block; margin-bottom: 10px;">📥</span>
+          <p style="margin: 0; font-weight: 500;">Nenhum orçamento solicitado ainda.</p>
+          <p style="margin: 5px 0 0 0; font-size: 0.75rem;">Quando um cliente solicitar um orçamento personalizado no site, ele aparecerá aqui.</p>
+        </div>
+      `;
+      return;
+    }
+    
+    listContainer.innerHTML = '';
+    
+    if (isOffline) {
+      const offlineAlert = document.createElement('div');
+      offlineAlert.style.cssText = `
+        background-color: #fef3c7;
+        color: #d97706;
+        border: 1px solid #fcd34d;
+        padding: 0.6rem 1rem;
+        border-radius: var(--radius-sm);
+        font-size: 0.75rem;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      `;
+      offlineAlert.innerHTML = `⚠️ <span>Modo Offline: Exibindo dados locais sincronizados anteriormente.</span>`;
+      listContainer.appendChild(offlineAlert);
+    }
+    
+    quotes.forEach((q, idx) => {
+      // Determine status variables
+      let statusColor = 'var(--accent-bronze)';
+      if (q.status === 'Aprovado') statusColor = '#16a34a';
+      if (q.status === 'Rejeitado') statusColor = '#dc2626';
+      
+      const card = document.createElement('div');
+      card.className = 'admin-quote-card';
+      card.style.setProperty('--status-color', statusColor);
+      
+      const phoneDisplay = q.clientPhone ? q.clientPhone : 'Não informado';
+      const notesDisplay = q.message ? q.message : 'Nenhuma observação informada.';
+      
+      // Build photo area
+      let photoHTML = '';
+      if (q.photo) {
+        photoHTML = `
+          <div class="quote-photo-col">
+            <div class="quote-card-photo-container" title="Clique para ampliar a foto de inspiração">
+              <img src="${q.photo}" class="quote-card-photo-img" alt="Inspiração de Macramê">
+            </div>
+          </div>
+        `;
+      } else {
+        photoHTML = `
+          <div class="quote-photo-col">
+            <div class="quote-card-photo-container" style="cursor: default;" title="Nenhuma foto de inspiração enviada">
+              <div class="quote-card-photo-placeholder">🧶</div>
+            </div>
+          </div>
+        `;
+      }
+      
+      card.innerHTML = `
+        <div class="quote-card-header">
+          <div>
+            <h5 class="quote-client-name">${q.clientName}</h5>
+            <span class="quote-timestamp">🕒 Enviado em ${q.timestamp}</span>
+          </div>
+          <span style="
+            background-color: ${statusColor}15;
+            color: ${statusColor};
+            border: 1.5px solid ${statusColor};
+            padding: 3px 8px;
+            border-radius: var(--radius-sm);
+            font-size: 0.7rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+          ">${q.status}</span>
+        </div>
+        
+        <div class="quote-card-body">
+          <div class="quote-details-col">
+            <div class="quote-card-spec-grid">
+              <div class="quote-card-spec-item">
+                <span class="quote-spec-label">Peça Selecionada</span>
+                <span class="quote-spec-value">${q.pieceType}</span>
+              </div>
+              <div class="quote-card-spec-item">
+                <span class="quote-spec-label">Dimensões (LxA)</span>
+                <span class="quote-spec-value">${q.width} x ${q.height} cm</span>
+              </div>
+              <div class="quote-card-spec-item">
+                <span class="quote-spec-label">E-mail de Contato</span>
+                <span class="quote-spec-value"><a href="mailto:${q.clientEmail}" style="color: var(--text-dark); text-decoration: underline;">${q.clientEmail}</a></span>
+              </div>
+              <div class="quote-card-spec-item">
+                <span class="quote-spec-label">WhatsApp</span>
+                <span class="quote-spec-value">${phoneDisplay}</span>
+              </div>
+            </div>
+            
+            <p class="quote-card-notes">
+              <strong>📝 Observações:</strong><br>
+              ${notesDisplay}
+            </p>
+            
+            <div style="font-size: 0.8rem; font-weight: bold; color: var(--accent-bronze);">
+              💰 Estimativa do Site: ${q.estimatedPrice}
+            </div>
+          </div>
+          
+          ${photoHTML}
+        </div>
+        
+        <div class="quote-card-footer">
+          <div class="quote-actions-left">
+            <span style="font-size: 0.75rem; color: var(--text-muted);">Status:</span>
+            <select class="quote-status-select" data-index="${idx}">
+              <option value="Pendente" ${q.status === 'Pendente' ? 'selected' : ''}>⏳ Pendente</option>
+              <option value="Aprovado" ${q.status === 'Aprovado' ? 'selected' : ''}>✅ Aceito / Aprovado</option>
+              <option value="Rejeitado" ${q.status === 'Rejeitado' ? 'selected' : ''}>❌ Recusado</option>
+            </select>
+          </div>
+          
+          <div class="quote-actions-right">
+            ${q.clientPhone ? `
+              <button type="button" class="btn btn-primary whatsapp-reply-btn" data-index="${idx}" style="padding: 0.4rem 0.8rem; font-size: 0.7rem; text-transform: uppercase; background-color: #25d366; border-color: #25d366;">
+                💬 Responder no WhatsApp
+              </button>
+            ` : ''}
+            <button type="button" class="btn btn-secondary delete-quote-btn" data-index="${idx}" style="padding: 0.4rem 0.8rem; font-size: 0.7rem; text-transform: uppercase; color: #c94a4a; border-color: #c94a4a; background: none;">
+              🗑️ Excluir
+            </button>
+          </div>
+        </div>
+      `;
+      
+      // Wire up zoom image lightbox event if photo exists
+      if (q.photo) {
+        const photoContainer = card.querySelector('.quote-card-photo-container');
+        photoContainer.addEventListener('click', () => {
+          openPhotoLightbox(q.photo, q.clientName);
+        });
+      }
+      
+      // Status drop down selection handler
+      const statusSelect = card.querySelector('.quote-status-select');
+      statusSelect.addEventListener('change', (e) => {
+        updateQuoteStatus(quotes, idx, e.target.value);
+      });
+      
+      // WhatsApp reply click handler
+      const whatsappBtn = card.querySelector('.whatsapp-reply-btn');
+      if (whatsappBtn) {
+        whatsappBtn.addEventListener('click', () => {
+          const cleanPhone = formatPhoneForWhatsApp(q.clientPhone);
+          const replyText = `Olá, ${q.clientName}! Aqui é a Oneida do Atelier Macramés Oneida. Recebi seu pedido de orçamento para um(a) ${q.pieceType} personalizado(a) de ${q.width}x${q.height}cm. O valor estimado no site é ${q.estimatedPrice}. Vamos conversar sobre os detalhes do seu projeto?`;
+          const waURL = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(replyText)}`;
+          window.open(waURL, '_blank');
+        });
+      }
+      
+      // Delete quote click handler
+      const deleteBtn = card.querySelector('.delete-quote-btn');
+      deleteBtn.addEventListener('click', () => {
+        deleteQuote(quotes, idx);
+      });
+      
+      listContainer.appendChild(card);
+    });
+  };
+
+  // Helper to open inspiration photo in a large preview lightbox modal
+  const openPhotoLightbox = (photoDataUrl, clientName) => {
+    let lightbox = document.getElementById('quote-photo-lightbox');
+    if (!lightbox) {
+      lightbox = document.createElement('div');
+      lightbox.id = 'quote-photo-lightbox';
+      lightbox.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.85);
+        z-index: 10000;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        padding: 20px;
+      `;
+      lightbox.innerHTML = `
+        <button type="button" id="close-lightbox" style="
+          position: absolute;
+          top: 20px;
+          right: 20px;
+          background: none;
+          border: none;
+          color: white;
+          font-size: 2.5rem;
+          cursor: pointer;
+          line-height: 1;
+        ">&times;</button>
+        <img id="lightbox-img" style="
+          max-width: 90%;
+          max-height: 80%;
+          border-radius: var(--radius-sm);
+          box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+          object-fit: contain;
+          border: 2px solid white;
+        " src="" alt="Ampliação da imagem de inspiração">
+        <p id="lightbox-caption" style="
+          color: white;
+          font-family: var(--font-sans);
+          font-size: 0.9rem;
+          margin-top: 15px;
+          text-align: center;
+        "></p>
+      `;
+      document.body.appendChild(lightbox);
+      
+      const closeBtn = lightbox.querySelector('#close-lightbox');
+      closeBtn.addEventListener('click', () => {
+        lightbox.style.opacity = '0';
+        setTimeout(() => { lightbox.style.display = 'none'; }, 300);
+      });
+      
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) {
+          lightbox.style.opacity = '0';
+          setTimeout(() => { lightbox.style.display = 'none'; }, 300);
+        }
+      });
+    }
+    
+    lightbox.querySelector('#lightbox-img').src = photoDataUrl;
+    lightbox.querySelector('#lightbox-caption').textContent = `Foto de inspiração enviada por ${clientName}`;
+    lightbox.style.display = 'flex';
+    // Trigger transition
+    setTimeout(() => { lightbox.style.opacity = '1'; }, 10);
+  };
+
+  const deleteQuote = (quotes, index) => {
+    if (confirm("Tem certeza que deseja excluir permanentemente este orçamento solicitado?")) {
+      quotes.splice(index, 1);
+      saveQuotesListToCloud(quotes, "Orçamento excluído com sucesso!");
+    }
+  };
+
+  const updateQuoteStatus = (quotes, index, newStatus) => {
+    quotes[index].status = newStatus;
+    saveQuotesListToCloud(quotes, `Status do orçamento atualizado para "${newStatus}"!`);
+  };
+
+  // Wire up manual inbox refresh button
+  const refreshQuotesBtn = document.getElementById('refresh-quotes-btn');
+  if (refreshQuotesBtn) {
+    refreshQuotesBtn.addEventListener('click', () => {
+      loadAndRenderQuotes();
+    });
+  }
+
+  // ==========================================================================
+  // 14. BOOTSTRAPPING ENGINE START
   // ==========================================================================
   initDynamicData();
 

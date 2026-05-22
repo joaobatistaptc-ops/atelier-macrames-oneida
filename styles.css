@@ -2092,3 +2092,186 @@ dialog[open]::backdrop {
   from { opacity: 0; transform: translateY(15px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+/* Premium Admin Quote Inbox Styling */
+.admin-quote-card {
+  background-color: var(--bg-pure);
+  border: 1px solid var(--bg-beige-medium);
+  border-left: 4px solid var(--status-color, var(--accent-bronze));
+  border-radius: var(--radius-sm);
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  transition: var(--transition-fast);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+  margin-bottom: 0.8rem;
+  text-align: left;
+}
+
+.admin-quote-card:hover {
+  border-color: var(--accent-bronze-light);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.quote-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px dashed var(--bg-beige-medium);
+  padding-bottom: 0.6rem;
+  gap: 10px;
+}
+
+.quote-client-name {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: bold;
+  color: var(--text-clay);
+  margin: 0;
+}
+
+.quote-timestamp {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.quote-card-body {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.8rem;
+}
+
+@media (min-width: 600px) {
+  .quote-card-body {
+    grid-template-columns: 1fr 120px;
+  }
+}
+
+.quote-details-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.quote-card-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+  background-color: var(--bg-beige-light);
+  padding: 0.6rem;
+  border-radius: var(--radius-sm);
+}
+
+.quote-card-spec-item {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.75rem;
+}
+
+.quote-spec-label {
+  color: var(--text-muted);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 2px;
+}
+
+.quote-spec-value {
+  color: var(--text-dark);
+  font-weight: 500;
+}
+
+.quote-card-notes {
+  font-size: 0.8rem;
+  color: var(--text-clay);
+  background-color: rgba(179, 139, 77, 0.04);
+  border-left: 2px solid var(--accent-bronze-light);
+  padding: 0.5rem 0.8rem;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.quote-photo-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.quote-card-photo-container {
+  width: 100px;
+  height: 100px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--bg-beige-medium);
+  cursor: zoom-in;
+  transition: transform 0.2s ease;
+  position: relative;
+  background: var(--bg-beige-light);
+}
+
+.quote-card-photo-container:hover {
+  transform: scale(1.05);
+}
+
+.quote-card-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.quote-card-photo-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: var(--text-muted);
+}
+
+.quote-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px dashed var(--bg-beige-medium);
+  padding-top: 0.6rem;
+  margin-top: 0.4rem;
+}
+
+.quote-actions-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.quote-actions-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.quote-status-select {
+  font-size: 0.75rem;
+  padding: 0.3rem 1.5rem 0.3rem 0.6rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--bg-beige-medium);
+  background-color: var(--bg-pure);
+  color: var(--text-dark);
+  cursor: pointer;
+  outline: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23b38b4d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 6px center;
+  background-size: 12px;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+.quote-status-select:focus {
+  border-color: var(--accent-bronze);
+}

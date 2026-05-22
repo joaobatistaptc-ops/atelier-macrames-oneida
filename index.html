@@ -406,16 +406,21 @@
             </div>
 
             <!-- Client Info Contact details inside quote -->
+            <div class="form-group">
+              <label for="quote-name">Seu Nome</label>
+              <input type="text" id="quote-name" name="quote-name" required placeholder="Ex: Maria Santos" class="form-input">
+              <span class="error-msg" id="err-quote-name">Nome é obrigatório.</span>
+            </div>
+
             <div class="form-row">
-              <div class="form-group half">
-                <label for="quote-name">Seu Nome</label>
-                <input type="text" id="quote-name" name="quote-name" required placeholder="Ex: Maria Santos" class="form-input">
-                <span class="error-msg" id="err-quote-name">Nome é obrigatório.</span>
-              </div>
               <div class="form-group half">
                 <label for="quote-email">Seu E-mail</label>
                 <input type="email" id="quote-email" name="quote-email" required placeholder="Ex: maria@provedor.com" class="form-input">
                 <span class="error-msg" id="err-quote-email">E-mail inválido ou vazio.</span>
+              </div>
+              <div class="form-group half">
+                <label for="quote-phone">Seu WhatsApp (Opcional)</label>
+                <input type="tel" id="quote-phone" name="quote-phone" placeholder="Ex: (11) 99999-9999" class="form-input">
               </div>
             </div>
 
@@ -592,6 +597,9 @@
         <nav class="admin-tabs" role="tablist" aria-label="Abas do painel">
           <button class="admin-tab-btn active" role="tab" aria-selected="true" data-tab="admin-tab-settings">Configurações Gerais</button>
           <button class="admin-tab-btn" role="tab" aria-selected="false" data-tab="admin-tab-products">Catálogo de Produtos</button>
+          <button class="admin-tab-btn" role="tab" aria-selected="false" data-tab="admin-tab-quotes">
+            Orçamentos Recebidos <span id="quotes-badge" style="background-color: var(--accent-bronze); color: var(--bg-pure); border-radius: 10px; padding: 2px 7px; font-size: 0.65rem; margin-left: 5px; display: none; font-weight: bold;">0</span>
+          </button>
           <button class="admin-tab-btn" role="tab" aria-selected="false" data-tab="admin-tab-sync">Exportar & Sincronizar (Caminho B)</button>
         </nav>
 
@@ -742,7 +750,27 @@
           </div>
         </div>
 
-        <!-- Tab 3: Sync & Export -->
+        <!-- Tab 3: Received Quotes -->
+        <div id="admin-tab-quotes" class="admin-tab-content" role="tabpanel">
+          <div class="admin-quotes-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; gap: 15px;">
+            <div>
+              <h4 style="font-family: var(--font-serif); color: var(--accent-bronze); margin: 0; font-size: 1.1rem;">Orçamentos Solicitados</h4>
+              <p style="font-size: 0.75rem; color: var(--text-muted); margin: 3px 0 0 0;">Pedidos de peças sob medida enviados pelos clientes no site.</p>
+            </div>
+            <button type="button" id="refresh-quotes-btn" class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.75rem; text-transform: uppercase; display: flex; align-items: center; gap: 4px; border: 1px solid var(--accent-bronze); color: var(--accent-bronze);">
+              🔄 Atualizar
+            </button>
+          </div>
+          
+          <div id="admin-quotes-list" class="admin-quotes-list" style="display: flex; flex-direction: column; gap: 1rem; max-height: 450px; overflow-y: auto; padding-right: 5px;">
+            <div style="text-align: center; padding: 3rem 0; color: var(--text-muted);">
+              <span class="btn-spinner" style="display: inline-block; margin-bottom: 10px;"></span>
+              <p>Carregando orçamentos...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: Sync & Export -->
         <div id="admin-tab-sync" class="admin-tab-content" role="tabpanel">
           <div class="sync-info-card">
             <h4>Sincronização Automática (Caminho B)</h4>
