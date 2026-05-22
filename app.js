@@ -17,6 +17,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "address": "Rua das Rendas Orgânicas, 142 — Vila Madalena, São Paulo - SP",
     "hours": "Segunda a Sexta: 10h às 18h | Sábados: 10h às 14h (Visitas sob agendamento)",
     "phone": "(11) 98888-7777",
+    "latitude": -23.5539,
+    "longitude": -46.6890,
     "products": [
       {
         "id": "aurora",
@@ -187,6 +189,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Trigger visual estimations calculations so the form is aligned
     calculateEstimatedQuote();
+
+    // 5. Leaflet Map dynamic update
+    const mapLat = data.latitude !== undefined ? data.latitude : -23.5539;
+    const mapLng = data.longitude !== undefined ? data.longitude : -46.6890;
+    renderMap(mapLat, mapLng, data.address);
   };
 
   const getCategoryLabel = (category) => {
@@ -869,6 +876,8 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('edit-phone').value = siteData.phone;
     document.getElementById('edit-address').value = siteData.address;
     document.getElementById('edit-hours').value = siteData.hours;
+    document.getElementById('edit-latitude').value = siteData.latitude !== undefined ? siteData.latitude : -23.5539;
+    document.getElementById('edit-longitude').value = siteData.longitude !== undefined ? siteData.longitude : -46.6890;
     
     // Tab 2 Product list
     renderAdminProductManagerList();
@@ -886,6 +895,8 @@ document.addEventListener('DOMContentLoaded', () => {
       siteData.phone = document.getElementById('edit-phone').value;
       siteData.address = document.getElementById('edit-address').value;
       siteData.hours = document.getElementById('edit-hours').value;
+      siteData.latitude = parseFloat(document.getElementById('edit-latitude').value) || -23.5539;
+      siteData.longitude = parseFloat(document.getElementById('edit-longitude').value) || -46.6890;
       
       localStorage.setItem('macrames_site_data', JSON.stringify(siteData));
       renderPageContent(siteData);
@@ -1110,79 +1121,86 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================================================
   // 12. LUXURY DYNAMIC HUE-FILTERED CARTOGRAPHIC MAP INTEGRATION (LEAFLET)
   // ==========================================================================
-  const mapLoader = document.getElementById('map-loader');
+  let map = null;
+  let mapMarker = null;
 
-  // Let's create an elegant styled map centered on Vila Madalena, SP (-23.5539, -46.6890)
-  try {
-    const lat = -23.5539;
-    const lng = -46.6890;
-
-    // Initialize map frame (disable zooming with mouse scroll wheel for smooth scrolling)
-    const map = L.map('atelier-map', {
-      scrollWheelZoom: false,
-      zoomControl: true
-    }).setView([lat, lng], 15);
-
-    // Load CartoDB Voyager map tiles - neutral, elegant tiles perfect for filtering!
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-      maxZoom: 20
-    }).addTo(map);
-
-    // Hide loader once tiles have begun downloading and map triggers layout
-    map.whenReady(() => {
-      if (mapLoader) mapLoader.style.display = 'none';
-    });
-
-    // Create a gorgeous customized Leaflet icon using our Bronze accent
-    const customBronzePin = L.divIcon({
-      html: `
-        <div style="
-          position: relative;
-          width: 32px;
-          height: 32px;
-          background-color: var(--accent-bronze);
-          border: 2px solid var(--bg-off-white);
-          border-radius: 50% 50% 50% 0;
-          transform: rotate(-45deg);
-          box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-        ">
-          <div style="
-            width: 12px;
-            height: 12px;
-            background-color: var(--bg-off-white);
-            border-radius: 50%;
-            transform: rotate(45deg);
-          "></div>
-        </div>
-      `,
-      className: 'custom-bronze-pin',
-      iconSize: [32, 32],
-      iconAnchor: [16, 32],
-      popupAnchor: [0, -32]
-    });
-
-    const marker = L.marker([lat, lng], { icon: customBronzePin }).addTo(map);
+  const renderMap = (lat, lng, address) => {
+    const mapLoader = document.getElementById('map-loader');
     
-    marker.bindPopup(`
-      <div style="font-family: var(--font-sans); padding: 8px; font-size: 0.8rem; color: var(--text-clay);">
-        <strong style="font-family: var(--font-serif); font-size: 0.95rem; color: var(--accent-bronze); display: block; margin-bottom: 4px;">Atelier Macramés Oneida</strong>
-        🏡 Rua das Rendas Orgânicas, 142<br>
-        Vila Madalena - São Paulo<br>
-        <span style="font-size: 0.7rem; color: var(--text-muted); display: block; margin-top: 5px;">Visitas exclusivas sob agendamento.</span>
-      </div>
-    `);
+    try {
+      if (!map) {
+        // Initialize map frame (disable zooming with mouse scroll wheel for smooth scrolling)
+        map = L.map('atelier-map', {
+          scrollWheelZoom: false,
+          zoomControl: true
+        }).setView([lat, lng], 15);
 
-  } catch (error) {
-    console.error('Falha ao instanciar o mapa cartográfico Leaflet:', error);
-    if (mapLoader) {
-      mapLoader.querySelector('span').textContent = 'Erro ao carregar o mapa interativo. O Atelier continua situado na Vila Madalena, SP.';
-      mapLoader.querySelector('.spinner').style.display = 'none';
+        // Load CartoDB Voyager map tiles - neutral, elegant tiles perfect for filtering!
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+          maxZoom: 20
+        }).addTo(map);
+
+        // Hide loader once tiles have begun downloading and map triggers layout
+        map.whenReady(() => {
+          if (mapLoader) mapLoader.style.display = 'none';
+        });
+
+        // Create a gorgeous customized Leaflet icon using our Bronze accent
+        const customBronzePin = L.divIcon({
+          html: `
+            <div style="
+              position: relative;
+              width: 32px;
+              height: 32px;
+              background-color: var(--accent-bronze);
+              border: 2px solid var(--bg-off-white);
+              border-radius: 50% 50% 50% 0;
+              transform: rotate(-45deg);
+              box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+              display: flex;
+              align-items: center;
+              justify-content: center;
+            ">
+              <div style="
+                width: 12px;
+                height: 12px;
+                background-color: var(--bg-off-white);
+                border-radius: 50%;
+                transform: rotate(45deg);
+              "></div>
+            </div>
+          `,
+          className: 'custom-bronze-pin',
+          iconSize: [32, 32],
+          iconAnchor: [16, 32],
+          popupAnchor: [0, -32]
+        });
+
+        mapMarker = L.marker([lat, lng], { icon: customBronzePin }).addTo(map);
+      } else {
+        // Move center and marker to new coordinates dynamically
+        map.setView([lat, lng], 15);
+        mapMarker.setLatLng([lat, lng]);
+      }
+
+      // Update popup content dynamically based on current address
+      mapMarker.bindPopup(`
+        <div style="font-family: var(--font-sans); padding: 8px; font-size: 0.8rem; color: var(--text-clay);">
+          <strong style="font-family: var(--font-serif); font-size: 0.95rem; color: var(--accent-bronze); display: block; margin-bottom: 4px;">Atelier Macramés Oneida</strong>
+          🏡 ${address}<br>
+          <span style="font-size: 0.7rem; color: var(--text-muted); display: block; margin-top: 5px;">Visitas exclusivas sob agendamento.</span>
+        </div>
+      `);
+
+    } catch (error) {
+      console.error('Falha ao instanciar ou atualizar o mapa cartográfico Leaflet:', error);
+      if (mapLoader) {
+        mapLoader.querySelector('span').textContent = 'Erro ao carregar o mapa interativo.';
+        mapLoader.querySelector('.spinner').style.display = 'none';
+      }
     }
-  }
+  };
 
   // ==========================================================================
   // 13. BOOTSTRAPPING ENGINE START

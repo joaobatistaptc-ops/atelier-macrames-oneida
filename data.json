@@ -6,6 +6,8 @@
   "address": "Rua das Rendas Orgânicas, 142 — Vila Madalena, São Paulo - SP",
   "hours": "Segunda a Sexta: 10h às 18h | Sábados: 10h às 14h (Visitas sob agendamento)",
   "phone": "(11) 98888-7777",
+  "latitude": -23.5539,
+  "longitude": -46.6890,
   "products": [
     {
       "id": "aurora",
