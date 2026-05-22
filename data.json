@@ -1,0 +1,71 @@
+{
+  "slogan": "Macramés Oneida: Onde a Arte do Nó Encontra a Elegância Exclusiva.",
+  "instagram": "https://instagram.com/ateliermacramesoneida",
+  "pinterest": "https://pinterest.com/ateliermacramesoneida",
+  "whatsapp": "https://wa.me/5511988887777",
+  "address": "Rua das Rendas Orgânicas, 142 — Vila Madalena, São Paulo - SP",
+  "hours": "Segunda a Sexta: 10h às 18h | Sábados: 10h às 14h (Visitas sob agendamento)",
+  "phone": "(11) 98888-7777",
+  "products": [
+    {
+      "id": "aurora",
+      "category": "paineis",
+      "categoryName": "Painel",
+      "name": "Painel Aurora",
+      "price": 980,
+      "img": "assets/painel_aurora.png",
+      "desc": "Escultura têxtil de grandes proporções em algodão cru reciclado, tecida meticulosamente sobre um galho nobre de madeira coletada na praia. Ideal para cabeceiras ou salas integradas de pé direito alto.",
+      "badge": "Destaque"
+    },
+    {
+      "id": "flora",
+      "category": "suportes",
+      "categoryName": "Suporte",
+      "name": "Suporte Flora",
+      "price": 240,
+      "img": "assets/suporte_flora.png",
+      "desc": "Suporte duplo de plantas em macramê com desenhos de nós florais complexos e miçangas de madeira polida. A sustentação de dois vasos de cerâmica traz o frescor verde da natureza com absoluta classe tridimensional.",
+      "badge": ""
+    },
+    {
+      "id": "luna",
+      "category": "luminarias",
+      "categoryName": "Luminária",
+      "name": "Luminária Luna",
+      "price": 520,
+      "img": "assets/luminaria_luna.png",
+      "desc": "Cúpula de pendente boho esculpida à mão com tramas vazadas de macramê que, ao acender da luz, filtram padrões geométricos ricos e projetam uma atmosfera mágica e acolhedora nas paredes do ambiente.",
+      "badge": "Exclusivo"
+    },
+    {
+      "id": "solis",
+      "category": "paineis",
+      "categoryName": "Painel",
+      "name": "Painel Solis",
+      "price": 780,
+      "img": "assets/painel_solis.png",
+      "desc": "Tapestry moderno em algodão orgânico tingido de forma natural com tons de argila terracota pura. Apresenta uma sobreposição circular inspirada na luz do sol e franjas volumosas com caimento premium.",
+      "badge": ""
+    },
+    {
+      "id": "terra",
+      "category": "suportes",
+      "categoryName": "Suporte",
+      "name": "Suporte Terra",
+      "price": 190,
+      "img": "assets/suporte_terra.png",
+      "desc": "Design rústico-chique combinando o tom cru do algodão e a robustez da fibra de juta natural torcida. Fixado em cavilha de pinus tratada, acomoda perfeitamente vasos terracota de tamanho médio e grande.",
+      "badge": ""
+    },
+    {
+      "id": "stella",
+      "category": "luminarias",
+      "categoryName": "Luminária",
+      "name": "Luminária Stella",
+      "price": 890,
+      "img": "assets/luminaria_stella.png",
+      "desc": "Lustre pendente majestoso de três camadas concêntricas de franjas esculturais. Um objeto de design luxuoso que mescla o estilo escandinavo e o espírito boho-chic com acabamento impecável.",
+      "badge": ""
+    }
+  ]
+}

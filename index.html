@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Atelier Macramés Oneida - Descubra painéis, suportes e luminárias artesanais de luxo. Peças de macramê exclusivas e personalizadas com fibras orgânicas de alta costura para decoração de interiores.">
+  <meta name="keywords" content="macrame, artesanato de luxo, decoracao minimalista, painel macrame, luminaria macrame, suporte plantas macrame, design organico, sustentavel">
+  <meta name="author" content="Atelier Macramés Oneida">
+  
+  <title>Atelier Macramés Oneida | Luxo, Arte & Design Orgânico</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Leaflet CSS for Luxury Cartographic Map Integration -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- Smooth Polyfill for HTML Dialog Popover (if needed) -->
+  <script type="module">
+    if (!HTMLElement.prototype.hasOwnProperty('popover')) {
+      await import('https://unpkg.com/@oddbird/popover-polyfill');
+    }
+  </script>
+</head>
+<body>
+
+  <!-- Top Announcement Bar (Slogan Focus) -->
+  <div class="announcement-bar">
+    <p class="slogan-text">"Macramés Oneida: Onde a Arte do Nó Encontra a Elegância Exclusiva."</p>
+  </div>
+
+  <!-- Header & Navigation -->
+  <header class="main-header" id="header">
+    <div class="header-container">
+      <a href="#home" class="logo" aria-label="Home Atelier Macramés Oneida">
+        <span class="logo-title">Oneida</span>
+        <span class="logo-subtitle">Atelier</span>
+      </a>
+      
+      <!-- Desktop Navigation -->
+      <nav class="desktop-nav" aria-label="Menu principal">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link active">Início</a></li>
+          <li><a href="#sobre" class="nav-link">Sobre Nós</a></li>
+          <li><a href="#galeria" class="nav-link">Coleções</a></li>
+          <li><a href="#personalizado" class="nav-link">Peças Personalizadas</a></li>
+          <li><a href="#contato" class="nav-link">Contato</a></li>
+        </ul>
+      </nav>
+
+      <!-- Mobile Hamburger Button -->
+      <button class="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Abrir menu">
+        <span class="burger-bar"></span>
+        <span class="burger-bar"></span>
+        <span class="burger-bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Overlay Navigation -->
+  <div class="mobile-nav-overlay" id="mobile-nav" aria-hidden="true">
+    <nav class="mobile-nav">
+      <ul class="mobile-nav-list">
+        <li><a href="#home" class="mobile-nav-link">Início</a></li>
+        <li><a href="#sobre" class="mobile-nav-link">Sobre Nós</a></li>
+        <li><a href="#galeria" class="mobile-nav-link">Coleções</a></li>
+        <li><a href="#personalizado" class="mobile-nav-link">Peças Personalizadas</a></li>
+        <li><a href="#contato" class="mobile-nav-link">Contato</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <main>
+    <!-- Section 1: Home (Hero Banner with slow motion looping feel) -->
+    <section id="home" class="hero-section">
+      <div class="hero-bg-container">
+        <!-- High-res slow zooming backdrop image mimicking a slow loop video weave -->
+        <img src="assets/hero_macrame.png" alt="Trama de algodão macramê feito à mão" class="hero-looping-bg" fetchpriority="high">
+        <div class="hero-overlay"></div>
+      </div>
+      
+      <div class="hero-content">
+        <div class="hero-badge animate-fade">Arte Têxtil Exclusiva</div>
+        <h1 class="hero-title animate-fade">Esculturas de Nós em Fibras Orgânicas</h1>
+        <p class="hero-desc animate-fade">Arte, sustentabilidade e sofisticação entrelaçadas em peças exclusivas para transformar sua arquitetura de interiores.</p>
+        <div class="hero-cta animate-fade">
+          <a href="#galeria" class="btn btn-primary">Explorar Coleções</a>
+          <a href="#personalizado" class="btn btn-secondary">Orçamento Sob Medida</a>
+        </div>
+      </div>
+      
+      <!-- Scroll Indicator -->
+      <a href="#sobre" class="scroll-indicator" aria-label="Rolar para a seção sobre nós">
+        <span class="scroll-mouse">
+          <span class="scroll-wheel"></span>
+        </span>
+      </a>
+    </section>
+
+    <!-- Section 2: Sobre Nós (Storytelling Layout) -->
+    <section id="sobre" class="about-section">
+      <div class="container section-grid">
+        <div class="about-visual animate-on-scroll">
+          <div class="about-image-wrapper">
+            <img src="assets/oneida_founder.png" alt="A artesã Oneida tecendo em seu estúdio de macramê" class="about-image" loading="lazy">
+            <div class="about-image-decorative"></div>
+          </div>
+          <div class="about-experience-badge">
+            <span class="exp-number">15+</span>
+            <span class="exp-text">Anos de Linhas & Histórias</span>
+          </div>
+        </div>
+        
+        <div class="about-text-content animate-on-scroll">
+          <h2 class="section-title-serif">A Alma por Trás do Nó</h2>
+          <div class="accent-line"></div>
+          
+          <p class="lead-text">No Atelier Macramés Oneida, cada nó conta uma história de paciência, devoção e harmonia ecológica.</p>
+          
+          <p>Nossa fundadora e artesã principal, <strong>Oneida</strong>, iniciou sua jornada no universo da tecelagem como uma busca de desaceleração e autoconhecimento. O que começou com cordas simples rapidamente desabrochou em uma grife de alta tecelagem decorativa de luxo.</p>
+          
+          <p>Nossa produção é estritamente artesanal, sustentada por pilares ecológicos irrefutáveis. Utilizamos <strong>fibras de algodão 100% orgânico reciclado</strong>, livres de tinturas químicas nocivas, e galhos coletados de maneira sustentável em praias e florestas locais — devolvendo à natureza o devido respeito em cada obra de arte.</p>
+          
+          <div class="philosophy-items">
+            <div class="philosophy-item">
+              <span class="phi-icon" aria-hidden="true">🌱</span>
+              <div>
+                <h3>Matéria-Prima Ecológica</h3>
+                <p>Algodão certificado e fibras de reflorestamento biodegradáveis.</p>
+              </div>
+            </div>
+            <div class="philosophy-item">
+              <span class="phi-icon" aria-hidden="true">✨</span>
+              <div>
+                <h3>Design Autoral & Exclusivo</h3>
+                <p>Nenhuma peça é igual à outra. Cada tecedura é única em textura e caimento.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Galeria / Coleções (Dynamic Category Grid) -->
+    <section id="galeria" class="gallery-section">
+      <div class="container">
+        <div class="gallery-header animate-on-scroll">
+          <h2 class="section-title-serif text-center">Nossas Coleções</h2>
+          <p class="section-desc text-center">Coleções pensadas para adornar seus espaços com calor, luz e texturas esculpidas a mão.</p>
+          
+          <!-- Category Filters -->
+          <div class="filter-controls" role="tablist" aria-label="Categorias de produtos">
+            <button class="filter-btn active" role="tab" aria-selected="true" data-filter="all">Todos</button>
+            <button class="filter-btn" role="tab" aria-selected="false" data-filter="paineis">Painéis</button>
+            <button class="filter-btn" role="tab" aria-selected="false" data-filter="suportes">Suportes</button>
+            <button class="filter-btn" role="tab" aria-selected="false" data-filter="luminarias">Luminárias</button>
+          </div>
+        </div>
+
+        <!-- Dynamic Product Grid -->
+        <div class="product-grid" id="product-grid">
+          
+          <!-- Item 1: Painel Aurora -->
+          <article class="product-card" data-category="paineis" data-id="aurora" data-name="Painel Aurora" data-desc="Escultura têxtil de grandes proporções em algodão cru reciclado, tecida meticulosamente sobre um galho nobre de madeira coletada na praia. Ideal para cabeceiras ou salas integradas de pé direito alto." data-price="980" data-img="assets/painel_aurora.png">
+            <div class="product-image-container">
+              <img src="assets/painel_aurora.png" alt="Painel Aurora - Grande escultura de parede em macramê" class="product-img" loading="lazy">
+              <div class="product-badge">Destaque</div>
+              <div class="product-overlay">
+                <button class="btn btn-bronze view-details-btn">Ver Detalhes</button>
+              </div>
+            </div>
+            <div class="product-info">
+              <span class="product-cat">Painel</span>
+              <h3 class="product-title">Painel Aurora</h3>
+              <p class="product-price">R$ 980,00</p>
+            </div>
+          </article>
+
+          <!-- Item 2: Suporte Flora -->
+          <article class="product-card" data-category="suportes" data-id="flora" data-name="Suporte Flora" data-desc="Suporte duplo de plantas em macramê com desenhos de nós florais complexos e miçangas de madeira polida. A sustentação de dois vasos de cerâmica traz o frescor verde da natureza com absoluta classe tridimensional." data-price="240" data-img="assets/suporte_flora.png">
+            <div class="product-image-container">
+              <img src="assets/suporte_flora.png" alt="Suporte Flora - Suporte duplo para plantas em macramê" class="product-img" loading="lazy">
+              <div class="product-overlay">
+                <button class="btn btn-bronze view-details-btn">Ver Detalhes</button>
+              </div>
+            </div>
+            <div class="product-info">
+              <span class="product-cat">Suporte</span>
+              <h3 class="product-title">Suporte Flora</h3>
+              <p class="product-price">R$ 240,00</p>
+            </div>
+          </article>
+
+          <!-- Item 3: Luminária Luna -->
+          <article class="product-card" data-category="luminarias" data-id="luna" data-name="Luminária Luna" data-desc="Cúpula de pendente boho esculpida à mão com tramas vazadas de macramê que, ao acender da luz, filtram padrões geométricos ricos e projetam uma atmosfera mágica e acolhedora nas paredes do ambiente." data-price="520" data-img="assets/luminaria_luna.png">
+            <div class="product-image-container">
+              <img src="assets/luminaria_luna.png" alt="Luminária Luna - Cúpula pendente boho em macramê" class="product-img" loading="lazy">
+              <div class="product-badge">Exclusivo</div>
+              <div class="product-overlay">
+                <button class="btn btn-bronze view-details-btn">Ver Detalhes</button>
+              </div>
+            </div>
+            <div class="product-info">
+              <span class="product-cat">Luminária</span>
+              <h3 class="product-title">Luminária Luna</h3>
+              <p class="product-price">R$ 520,00</p>
+            </div>
+          </article>
+
+          <!-- Item 4: Painel Solis -->
+          <article class="product-card" data-category="paineis" data-id="solis" data-name="Painel Solis" data-desc="Tapestry moderno em algodão orgânico tingido de forma natural com tons de argila terracota pura. Apresenta uma sobreposição circular inspirada na luz do sol e franjas volumosas com caimento premium." data-price="780" data-img="assets/painel_solis.png">
+            <div class="product-image-container">
+              <img src="assets/painel_solis.png" alt="Painel Solis - Tapestry terracota de macramê" class="product-img" loading="lazy">
+              <div class="product-overlay">
+                <button class="btn btn-bronze view-details-btn">Ver Detalhes</button>
+              </div>
+            </div>
+            <div class="product-info">
+              <span class="product-cat">Painel</span>
+              <h3 class="product-title">Painel Solis</h3>
+              <p class="product-price">R$ 780,00</p>
+            </div>
+          </article>
+
+          <!-- Item 5: Suporte Terra -->
+          <article class="product-card" data-category="suportes" data-id="terra" data-name="Suporte Terra" data-desc="Design rústico-chique combinando o tom cru do algodão e a robustez da fibra de juta natural torcida. Fixado em cavilha de pinus tratada, acomoda perfeitamente vasos terracota de tamanho médio e grande." data-price="190" data-img="assets/suporte_terra.png">
+            <div class="product-image-container">
+              <img src="assets/suporte_terra.png" alt="Suporte Terra - Macramê de juta rústica para plantas" class="product-img" loading="lazy">
+              <div class="product-overlay">
+                <button class="btn btn-bronze view-details-btn">Ver Detalhes</button>
+              </div>
+            </div>
+            <div class="product-info">
+              <span class="product-cat">Suporte</span>
+              <h3 class="product-title">Suporte Terra</h3>
+              <p class="product-price">R$ 190,00</p>
+            </div>
+          </article>
+
+          <!-- Item 6: Luminária Stella -->
+          <article class="product-card" data-category="luminarias" data-id="stella" data-name="Luminária Stella" data-desc="Lustre pendente majestoso de três camadas concêntricas de franjas esculturais. Um objeto de design luxuoso que mescla o estilo escandinavo e o espírito boho-chic com acabamento impecável." data-price="890" data-img="assets/luminaria_stella.png">
+            <div class="product-image-container">
+              <img src="assets/luminaria_stella.png" alt="Luminária Stella - Lustre majestoso com franjas de macramê" class="product-img" loading="lazy">
+              <div class="product-overlay">
+                <button class="btn btn-bronze view-details-btn">Ver Detalhes</button>
+              </div>
+            </div>
+            <div class="product-info">
+              <span class="product-cat">Luminária</span>
+              <h3 class="product-title">Luminária Stella</h3>
+              <p class="product-price">R$ 890,00</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Detail Popup Modal utilizing Modern HTML Dialog -->
+    <dialog id="detail-modal" class="detail-dialog" closedby="any" aria-labelledby="modal-title">
+      <div class="modal-wrapper">
+        <!-- Close Button inside layout -->
+        <button class="modal-close-btn" aria-label="Fechar popup">&times;</button>
+        
+        <div class="modal-content-grid">
+          <!-- Image Zoom Frame -->
+          <div class="modal-image-viewport" id="zoom-viewport">
+            <img src="" alt="" class="modal-zoom-img" id="modal-img">
+            <div class="zoom-lens" id="zoom-lens"></div>
+            <div class="zoom-helper-overlay">
+              <span class="zoom-icon">🔍</span>
+              <span class="zoom-text">Passe o mouse para dar zoom e inspecionar a textura</span>
+            </div>
+          </div>
+          
+          <!-- Text and Specs -->
+          <div class="modal-text-pane">
+            <span class="modal-category" id="modal-cat">Categoria</span>
+            <h3 class="modal-title-serif" id="modal-title">Nome do Produto</h3>
+            <p class="modal-price" id="modal-price">R$ 0,00</p>
+            
+            <div class="modal-divider"></div>
+            
+            <p class="modal-description" id="modal-desc">Descrição completa do macramê.</p>
+            
+            <div class="modal-specs">
+              <div class="spec-row">
+                <span class="spec-label">Material:</span>
+                <span class="spec-val">100% Algodão Orgânico Reciclado</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Suporte:</span>
+                <span class="spec-val">Madeira de Praia Higienizada</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Produção:</span>
+                <span class="spec-val">100% Artesanal (Feito sob demanda)</span>
+              </div>
+            </div>
+            
+            <div class="modal-actions">
+              <a href="#personalizado" id="modal-cta-btn" class="btn btn-primary btn-block">Solicitar Peça Semelhante</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Section 4: Peças Personalizadas (Intelligent Budget Form) -->
+    <section id="personalizado" class="custom-section">
+      <div class="container section-grid reverse">
+        
+        <!-- Live Custom Piece Calculator Visual Block -->
+        <div class="custom-visual-card animate-on-scroll">
+          <div class="custom-card-header">
+            <h3>Simulação Visual do Seu Projeto</h3>
+            <p>Seus ajustes de tamanho atualizam a estrutura abaixo</p>
+          </div>
+          
+          <!-- Mock Frame that scales dynamically -->
+          <div class="interactive-preview-canvas">
+            <div class="wooden-pole" id="preview-pole"></div>
+            <div class="macrame-mock-weave" id="preview-weave">
+              <div class="weave-knots"></div>
+              <div class="weave-fringe" id="preview-fringe"></div>
+            </div>
+          </div>
+          
+          <!-- Dynamic Budget Counter Block -->
+          <div class="budget-ticker">
+            <div class="ticker-label">Orçamento Inicial Estimado</div>
+            <div class="ticker-value" id="estimated-price">R$ 150 - R$ 220</div>
+            <div class="ticker-note">*O preço final será validado por Oneida com base na complexidade e cor da trama.</div>
+          </div>
+        </div>
+
+        <!-- Intelligent Request Form -->
+        <div class="custom-form-container animate-on-scroll">
+          <h2 class="section-title-serif">Peças Sob Medida</h2>
+          <div class="accent-line"></div>
+          <p class="section-desc">Precisa de uma dimensão específica para sua parede ou de uma luminária com tramas especiais? Desenvolvemos projetos inteligentes que se moldam à sua arquitetura.</p>
+          
+          <form id="custom-quote-form" class="quote-form" novalidate>
+            <!-- Step 1: Type Selection -->
+            <div class="form-group">
+              <label for="piece-type">Qual tipo de peça você imagina?</label>
+              <select id="piece-type" name="piece-type" required class="form-select">
+                <option value="" disabled selected>Selecione um estilo...</option>
+                <option value="painel">Painel de Parede (Tapestry)</option>
+                <option value="suporte">Suporte Exclusivo de Plantas</option>
+                <option value="luminaria">Luminária / Cúpula Boho</option>
+                <option value="outros">Outro Projeto Customizado</option>
+              </select>
+              <span class="error-msg" id="err-piece-type">Por favor, selecione um tipo de peça.</span>
+            </div>
+
+            <!-- Dimensions Sliders Row -->
+            <div class="form-row">
+              <div class="form-group half">
+                <label for="piece-width">Largura: <span class="range-display" id="width-val">100</span> cm</label>
+                <input type="range" id="piece-width" name="piece-width" min="40" max="300" step="5" value="100" class="form-range">
+                <div class="range-markers"><span>40cm</span><span>300cm</span></div>
+              </div>
+              
+              <div class="form-group half">
+                <label for="piece-height">Altura: <span class="range-display" id="height-val">120</span> cm</label>
+                <input type="range" id="piece-height" name="piece-height" min="40" max="300" step="5" value="120" class="form-range">
+                <div class="range-markers"><span>40cm</span><span>300cm</span></div>
+              </div>
+            </div>
+
+            <!-- Upload File with Live Preview Thumbnail -->
+            <div class="form-group">
+              <label>Enviar Imagem de Inspiração (Opcional)</label>
+              <div class="file-drop-zone" id="drop-zone">
+                <input type="file" id="inspiration-img" name="inspiration-img" accept="image/*" class="file-input">
+                <div class="drop-zone-prompt" id="drop-zone-prompt">
+                  <span class="upload-icon">📷</span>
+                  <p>Arraste uma imagem ou clique para selecionar</p>
+                  <span class="file-limits">Formatos aceitos: JPG, PNG. Tamanho máx: 5MB.</span>
+                </div>
+                <!-- Thumbnail Preview Container -->
+                <div class="drop-zone-preview" id="drop-zone-preview" style="display: none;">
+                  <img src="" alt="Sua inspiração de macramê" class="preview-thumbnail" id="preview-thumbnail-img">
+                  <div class="preview-actions">
+                    <span class="file-name-label" id="preview-file-name">filename.jpg</span>
+                    <button type="button" class="remove-preview-btn" id="remove-preview-btn">Remover</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Text Area for details -->
+            <div class="form-group">
+              <label for="piece-details">Mensagem / Observações Especiais</label>
+              <textarea id="piece-details" name="piece-details" rows="3" placeholder="Fale sobre as cores, o tipo de galho ou detalhes adicionais que gostaria..." class="form-textarea"></textarea>
+            </div>
+
+            <!-- Client Info Contact details inside quote -->
+            <div class="form-row">
+              <div class="form-group half">
+                <label for="quote-name">Seu Nome</label>
+                <input type="text" id="quote-name" name="quote-name" required placeholder="Ex: Maria Santos" class="form-input">
+                <span class="error-msg" id="err-quote-name">Nome é obrigatório.</span>
+              </div>
+              <div class="form-group half">
+                <label for="quote-email">Seu E-mail</label>
+                <input type="email" id="quote-email" name="quote-email" required placeholder="Ex: maria@provedor.com" class="form-input">
+                <span class="error-msg" id="err-quote-email">E-mail inválido ou vazio.</span>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block submit-btn" id="quote-submit-btn">
+              <span class="btn-text">Enviar Pedido de Orçamento</span>
+              <span class="btn-spinner" style="display: none;"></span>
+            </button>
+          </form>
+          
+          <!-- Success Notification inside Form Container -->
+          <div class="form-success-card" id="quote-success-card" style="display: none;">
+            <div class="success-icon">✨</div>
+            <h3>Orçamento Recebido!</h3>
+            <p>Seus detalhes de projeto foram catalogados com sucesso. Nosso Atelier iniciará a análise e retornará por e-mail em até 24 horas úteis com o desenho conceitual e valores exatos.</p>
+            <button class="btn btn-bronze" id="reset-quote-btn">Simular Outro Projeto</button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Contato (Interactive styled map + Validated Form) -->
+    <section id="contato" class="contact-section">
+      <div class="container section-grid">
+        <!-- Contact Form Container -->
+        <div class="contact-form-container animate-on-scroll">
+          <h2 class="section-title-serif">Conecte-se Conosco</h2>
+          <div class="accent-line"></div>
+          <p class="section-desc">Gostaria de agendar uma visita ao atelier ou tirar dúvidas sobre peças e cuidados com o macramê? Mande uma mensagem direta.</p>
+          
+          <form id="contact-direct-form" class="direct-contact-form" novalidate>
+            <div class="form-group">
+              <label for="contact-name">Nome Completo</label>
+              <input type="text" id="contact-name" name="contact-name" required placeholder="Digite seu nome completo" class="form-input">
+              <span class="error-msg" id="err-contact-name">Escreva seu nome completo.</span>
+            </div>
+            
+            <div class="form-group">
+              <label for="contact-email">Endereço de E-mail</label>
+              <input type="email" id="contact-email" name="contact-email" required placeholder="email@provedor.com" class="form-input">
+              <span class="error-msg" id="err-contact-email">Insira um endereço de e-mail válido.</span>
+            </div>
+            
+            <div class="form-group">
+              <label for="contact-message">Sua Mensagem</label>
+              <textarea id="contact-message" name="contact-message" rows="4" required placeholder="Como podemos ajudar você hoje?" class="form-textarea"></textarea>
+              <span class="error-msg" id="err-contact-message">A mensagem não pode ficar em branco.</span>
+            </div>
+            
+            <button type="submit" class="btn btn-primary submit-btn" id="contact-submit-btn">
+              <span class="btn-text">Enviar Mensagem</span>
+              <span class="btn-spinner" style="display: none;"></span>
+            </button>
+          </form>
+
+          <!-- Success Notification inside Contact Container -->
+          <div class="form-success-card" id="contact-success-card" style="display: none;">
+            <div class="success-icon">💌</div>
+            <h3>Mensagem Enviada!</h3>
+            <p>Seu contato foi recebido diretamente em nossa caixa de mensagens. Oneida ou nossa equipe administrativa responderá em breve. Agradecemos o carinho.</p>
+            <button class="btn btn-bronze" id="reset-contact-btn">Escrever Nova Mensagem</button>
+          </div>
+        </div>
+
+        <!-- Luxury Interactive Map / Location Details -->
+        <div class="contact-map-info-block animate-on-scroll">
+          <div class="atelier-details-card">
+            <h3>Nosso Espaço Físico</h3>
+            <p class="detail-address">🏡 Rua das Rendas Orgânicas, 142 — Vila Madalena, São Paulo - SP</p>
+            <p class="detail-hours">🕒 Segunda a Sexta: 10h às 18h | Sábados: 10h às 14h (Visitas sob agendamento)</p>
+            <p class="detail-phone">📞 WhatsApp: (11) 98888-7777</p>
+          </div>
+          
+          <!-- Leaflet Styled Map Container with Terracotta Overlay -->
+          <div class="leaflet-map-frame">
+            <div id="atelier-map" class="styled-map-canvas" aria-label="Mapa interativo mostrando o endereço do Atelier Macramés Oneida"></div>
+            <div class="map-loading-indicator" id="map-loader">
+              <div class="spinner"></div>
+              <span>Carregando mapa cartográfico...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Section -->
+  <footer class="main-footer">
+    <div class="container footer-grid">
+      <!-- Footer Col 1: Brand -->
+      <div class="footer-brand-col">
+        <a href="#home" class="logo-footer">
+          <span class="logo-title">Oneida</span>
+          <span class="logo-subtitle">Atelier</span>
+        </a>
+        <p class="footer-slogan">"Onde a Arte do Nó Encontra a Elegância Exclusiva."</p>
+        <p class="footer-desc">Grife autoral de tecelagem e macramê de luxo sustentável. Peças sob medida de alto padrão para arquitetura de interiores.</p>
+      </div>
+
+      <!-- Footer Col 2: Navigation Links -->
+      <div class="footer-nav-col">
+        <h4>Explore</h4>
+        <ul class="footer-links">
+          <li><a href="#home">Início</a></li>
+          <li><a href="#sobre">Sobre Nós</a></li>
+          <li><a href="#galeria">Coleções</a></li>
+          <li><a href="#personalizado">Orçamento Sob Medida</a></li>
+          <li><a href="#contato">Fale Conosco</a></li>
+        </ul>
+      </div>
+
+      <!-- Footer Col 3: Social & Care -->
+      <div class="footer-social-col">
+        <h4>Conecte-se & Redes</h4>
+        <p>Siga nosso dia a dia no atelier e veja o processo de criação passo a passo.</p>
+        <div class="social-links-row">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram Atelier Oneida">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            <span>Instagram</span>
+          </a>
+          <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Pinterest Atelier Oneida">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            <span>Pinterest</span>
+          </a>
+          <a href="https://wa.me/5511988887777" target="_blank" rel="noopener noreferrer" class="social-icon highlight" aria-label="WhatsApp Fale Direto com Oneida">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            <span>WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Copyright Foot Bar -->
+    <div class="footer-copyright-bar">
+      <div class="container copyright-flex">
+        <p>&copy; 2026 Atelier Macramés Oneida. Todos os direitos reservados. Feito com amor em São Paulo.</p>
+        <p class="dev-tag">Feito à Mão &middot; Orgânico &middot; Luxo Consciente</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Leaflet Map JS Libraries -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  
+  <!-- Interactive Client Javascript Application -->
+  <script src="app.js" defer></script>
+</body>
+</html>
