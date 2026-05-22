@@ -551,7 +551,7 @@
     <!-- Copyright Foot Bar -->
     <div class="footer-copyright-bar">
       <div class="container copyright-flex">
-        <p>&copy; 2026 Atelier Macramés Oneida. Todos os direitos reservados. Feito com amor em São Paulo.</p>
+        <p>&copy; 2026 Atelier Macramés Oneida. Todos os direitos reservados. Feito à mão com amor.</p>
         <p class="dev-tag">
           Feito à Mão &middot; Orgânico &middot; Luxo Consciente
           <a href="#" id="admin-trigger" aria-label="Acesso restrito do administrador" style="color: inherit; opacity: 0.4; margin-left: 10px; text-decoration: none; font-size: 0.8rem; display: inline-flex; align-items: center; gap: 3px; transition: opacity 0.2s;">
@@ -627,7 +627,12 @@
 
             <div class="form-group">
               <label for="edit-address">Endereço do Atelier</label>
-              <input type="text" id="edit-address" required class="form-input">
+              <div class="address-input-wrapper" style="display: flex; gap: 8px;">
+                <input type="text" id="edit-address" required class="form-input" style="flex: 1; min-width: 0;">
+                <button type="button" id="search-coords-btn" class="btn btn-secondary" style="padding: 0 1rem; font-size: 0.75rem; text-transform: uppercase; white-space: nowrap; height: auto; align-self: stretch; display: flex; align-items: center; gap: 4px; letter-spacing: 0.05em;">
+                  📍 Buscar Coordenadas
+                </button>
+              </div>
             </div>
             
             <div class="form-row">
@@ -641,7 +646,7 @@
               </div>
             </div>
             <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: -0.8rem; margin-bottom: 0.5rem; line-height: 1.3;">
-              💡 <em>Como obter:</em> Pesquise seu endereço no Google Maps. Clique no mapa com o botão direito para ver e copiar os dois números de Latitude e Longitude correspondentes ao seu local.
+              💡 <em>Dica:</em> Clique em <strong>📍 Buscar Coordenadas</strong> acima para preencher Latitude e Longitude automaticamente com base no endereço digitado! Se preferir, digite-as manualmente.
             </p>
 
             <div class="form-group">

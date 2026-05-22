@@ -905,6 +905,47 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Helper to search coordinates by address (OSM Nominatim API)
+  const searchCoordsBtn = document.getElementById('search-coords-btn');
+  if (searchCoordsBtn) {
+    searchCoordsBtn.addEventListener('click', () => {
+      const address = document.getElementById('edit-address').value.trim();
+      if (!address) {
+        alert('Por favor, digite um endereço antes de buscar no mapa.');
+        return;
+      }
+
+      const originalText = searchCoordsBtn.innerHTML;
+      searchCoordsBtn.innerHTML = '⌛ Buscando...';
+      searchCoordsBtn.disabled = true;
+
+      // Call OpenStreetMap Nominatim Search API
+      fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(address)}&limit=1`)
+        .then(res => res.json())
+        .then(data => {
+          if (data && data.length > 0) {
+            const lat = parseFloat(data[0].lat);
+            const lon = parseFloat(data[0].lon);
+            document.getElementById('edit-latitude').value = lat;
+            document.getElementById('edit-longitude').value = lon;
+            
+            // Re-render map in real-time within dashboard if wanted, or simply notify
+            alert(`Endereço localizado com sucesso!\n\nLatitude: ${lat}\nLongitude: ${lon}\n\nO mapa no site será atualizado assim que você clicar em "Salvar Configurações".`);
+          } else {
+            alert('Não conseguimos localizar este endereço automaticamente. Por favor, verifique a ortografia do endereço ou digite a Latitude/Longitude manualmente.');
+          }
+        })
+        .catch(err => {
+          console.error('Erro de busca no geocodificador Nominatim:', err);
+          alert('Houve um erro de rede ao tentar localizar o endereço. Verifique sua conexão e tente novamente, ou insira as coordenadas manualmente.');
+        })
+        .finally(() => {
+          searchCoordsBtn.innerHTML = originalText;
+          searchCoordsBtn.disabled = false;
+        });
+    });
+  }
+
   // Product Manager lists rendering
   const renderAdminProductManagerList = () => {
     if (!productListContainer) return;
